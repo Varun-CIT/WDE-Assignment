@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple E-Commerce Portal</title>
+    <style>
+        body { font-family: Arial; }
+        nav { background: lightblue; padding: 10px; }
+        nav a { margin: 10px; text-decoration: none; color: black; font-weight: bold; }
+        section { padding: 20px; border-bottom: 1px solid #ccc; }
+
+        input, textarea { width: 200px; padding: 5px; margin: 5px 0; }
+        button { padding: 6px 12px; margin-top: 5px; }
+
+        .box { border: 1px solid #999; padding: 10px; margin: 10px; width: 180px; display: inline-block; }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#contact">Contact Us</a>
+    <a href="#about">About Us</a>
+</nav>
+
+<!-- Home -->
+<section id="home">
+    <h2>Welcome to our E-Commerce Portal</h2>
+    <p>This is a simple demo webpage for your assignment.</p>
+</section>
+
+<!-- Registration -->
+<section id="register">
+    <h2>User Registration</h2>
+    <input id="rname" placeholder="Name"><br>
+    <input id="remail" placeholder="Email"><br>
+    <input id="rpass" placeholder="Password" type="password"><br>
+    <button onclick="register()">Register</button>
+
+    <p id="regMsg"></p>
+</section>
+
+<!-- Login -->
+<section id="login">
+    <h2>Login</h2>
+    <input id="lemail" placeholder="Email"><br>
+    <input id="lpass" placeholder="Password" type="password"><br>
+    <button onclick="login()">Login</button>
+
+    <p id="logMsg"></p>
+</section>
+
+<!-- Products -->
+<section id="products">
+    <h2>Products</h2>
+
+    <div class="box">
+        <p>Mobile Phone</p>
+        <button onclick="addWishlist('Mobile Phone')">Wishlist</button>
+        <button onclick="addOrder('Mobile Phone')">Order</button>
+    </div>
+
+    <div class="box">
+        <p>Headphones</p>
+        <button onclick="addWishlist('Headphones')">Wishlist</button>
+        <button onclick="addOrder('Headphones')">Order</button>
+    </div>
+
+</section>
+
+<!-- Wishlist -->
+<section id="wishlist">
+    <h2>Wishlist</h2>
+    <ul id="wishList"></ul>
+</section>
+
+<!-- Orders -->
+<section id="orders">
+    <h2>Orders</h2>
+    <ul id="orderList"></ul>
+</section>
+
+<!-- Reviews -->
+<section id="reviews">
+    <h2>Comments & Reviews</h2>
+    <textarea id="reviewText" placeholder="Write a comment..."></textarea><br>
+    <button onclick="addReview()">Submit</button>
+    <ul id="reviewList"></ul>
+</section>
+
+<!-- Customer Care -->
+<section id="contact">
+    <h2>Customer Care</h2>
+    <textarea id="careText" placeholder="Write your issue..."></textarea><br>
+    <button onclick="sendCare()">Send</button>
+    <p id="careMsg"></p>
+</section>
+
+<!-- Report -->
+<section id="report">
+    <h2>Report an Issue</h2>
+    <textarea id="reportText" placeholder="Write your report..."></textarea><br>
+    <button onclick="sendReport()">Send</button>
+    <p id="reportMsg"></p>
+</section>
+
+<!-- About -->
+<section id="about">
+    <h2>About Us</h2>
+    <p>This is a simple HTML, CSS and JavaScript webpage made for educational purposes.</p>
+</section>
+
+<script>
+
+function register() {
+    let name = rname.value;
+    let email = remail.value;
+    let pass = rpass.value;
+
+    if (name=="" || email=="" || pass=="") {
+        regMsg.innerHTML = "Please fill all fields.";
+    } else {
+        regMsg.innerHTML = "Registration Successful!";
+    }
+}
+
+function login() {
+    if (lemail.value=="" || lpass.value=="") {
+        logMsg.innerHTML = "Enter email and password.";
+    } else {
+        logMsg.innerHTML = "Login Successful!";
+    }
+}
+
+function addWishlist(item) {
+    let li = document.createElement("li");
+    li.innerText = item;
+    wishList.appendChild(li);
+}
+
+function addOrder(item) {
+    let li = document.createElement("li");
+    li.innerText = item;
+    orderList.appendChild(li);
+}
+
+function addReview() {
+    let text = reviewText.value;
+    if (text=="") return;
+
+    let li = document.createElement("li");
+    li.innerText = text;
+    reviewList.appendChild(li);
+    reviewText.value = "";
+}
+
+function sendCare() {
+    if (careText.value=="") return;
+    careMsg.innerHTML = "Your message has been sent.";
+}
+
+function sendReport() {
+    if (reportText.value=="") return;
+    reportMsg.innerHTML = "Report submitted.";
+}
+
+</script>
+
+</body>
+</html>
